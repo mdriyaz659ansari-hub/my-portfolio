@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a77d91">
+    <meta name="description" content="Meet Riyaz Zayir, a graphic designer creating thoughtful, easy-to-use visual design.">
+    <title>Riyaz Zayir — Graphic Designer</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --mauve: #a77d91;
+        --mauve-dark: #795868;
+        --ink: #111010;
+        --paper: #fffefa;
+        --brown: #806037;
+        --muted: #665a5d;
+        --page-width: 1440px;
+        --gutter: clamp(1rem, 5vw, 4.5rem);
+        font-family: Arial, Helvetica, sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 2rem;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 50% 100%, rgb(79 51 67 / 32%), transparent 42%),
+          var(--mauve);
+      }
+
+      body.menu-open {
+        overflow: hidden;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      :focus-visible {
+        outline: 3px solid #bd673f;
+        outline-offset: 5px;
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 20;
+        top: 1rem;
+        left: 1rem;
+        padding: 0.8rem 1rem;
+        transform: translateY(-180%);
+        border-radius: 0.5rem;
+        background: var(--paper);
+        font-weight: 700;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .site-header {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        width: min(100% - 2rem, var(--page-width));
+        min-height: 7.25rem;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 1.25rem;
+        margin: 0 auto;
+        padding: 1.25rem var(--gutter);
+      }
+
+      .header-actions {
+        display: flex;
+        gap: clamp(0.65rem, 2vw, 1.5rem);
+        align-items: center;
+      }
+
+      .pill-button {
+        display: inline-flex;
+        min-height: 4rem;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 999px;
+        background: #555456;
+        color: white;
+        cursor: pointer;
+        font: inherit;
+        font-size: clamp(0.9rem, 1.5vw, 1.3rem);
+        font-weight: 800;
+        letter-spacing: 0.025em;
+        text-decoration: none;
+        transition: background-color 180ms ease, transform 180ms ease;
+      }
+
+      .pill-button:hover {
+        transform: translateY(-2px);
+        background: #39383a;
+      }
+
+      .for-you {
+        min-width: clamp(9.5rem, 14vw, 12rem);
+        padding: 0 1.6rem;
+      }
+
+      .menu-toggle {
+        width: clamp(4.25rem, 9.5vw, 8.5rem);
+        height: 4rem;
+        padding: 0 1.1rem;
+      }
+
+      .menu-icon {
+        display: grid;
+        width: 2.5rem;
+        gap: 0.43rem;
+      }
+
+      .menu-icon span {
+        display: block;
+        height: 4px;
+        border-radius: 4px;
+        background: white;
+        transition: transform 180ms ease, opacity 180ms ease;
+      }
+
+      .menu-toggle[aria-expanded="true"] .menu-icon span:first-child {
+        transform: translateY(9px) rotate(45deg);
+      }
+
+      .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle[aria-expanded="true"] .menu-icon span:last-child {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+
+      .menu-backdrop {
+        position: fixed;
+        z-index: 10;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background: rgb(28 20 25 / 55%);
+        backdrop-filter: blur(7px);
+      }
+
+      .menu-panel {
+        width: min(100%, 38rem);
+        padding: clamp(2rem, 7vw, 4.5rem);
+        border-radius: 2rem;
+        background: var(--paper);
+        box-shadow: 0 2rem 5rem rgb(25 14 20 / 25%);
+      }
+
+      .menu-panel p {
+        margin: 0 0 1.5rem;
+        color: var(--brown);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .menu-panel ul {
+        display: grid;
+        gap: 0.7rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .menu-panel a {
+        display: inline-block;
+        padding: 0.25rem 0;
+        font-size: clamp(2rem, 7vw, 3.6rem);
+        font-weight: 800;
+        letter-spacing: -0.06em;
+        text-decoration: none;
+      }
+
+      .menu-panel a:hover {
+        color: var(--brown);
+      }
+
+      .page {
+        width: min(100% - 2rem, var(--page-width));
+        margin: 0 auto;
+        padding: clamp(1.4rem, 3vw, 2.8rem) var(--gutter) 1.5rem;
+        background:
+          linear-gradient(180deg, #d4d3d0 0, #fff 22%, #fff 86%, #f6f4f2 100%);
+        box-shadow: 0 1.5rem 4rem rgb(56 33 44 / 14%);
+      }
+
+      .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.98fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 5rem);
+        padding: 0 0 clamp(2.5rem, 5vw, 4.6rem);
+      }
+
+      .brand {
+        display: inline-grid;
+        justify-items: center;
+        width: max-content;
+        margin-bottom: clamp(2.5rem, 5vw, 4rem);
+        color: #25263d;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 4rem;
+        height: 4.15rem;
+        place-items: center;
+        border-radius: 1.25rem 1.25rem 0.25rem 0.25rem;
+        background: #b9583d;
+        color: #f9f8f5;
+        font-size: 3.3rem;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .brand-name {
+        margin-top: 0.7rem;
+        padding-top: 0.65rem;
+        border-top: 2px solid #b9583d;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.27em;
+      }
+
+      h1 {
+        max-width: 11ch;
+        margin: 0;
+        font-size: clamp(3rem, 7.4vw, 6.9rem);
+        font-weight: 900;
+        letter-spacing: -0.075em;
+        line-height: 0.98;
+        text-shadow: 0 0.14rem 0.35rem rgb(0 0 0 / 17%);
+      }
+
+      h1 span {
+        display: block;
+        margin-top: 0.15em;
+        color: var(--brown);
+      }
+
+      .intro-copy {
+        padding-top: clamp(1.5rem, 4vw, 3.5rem);
+      }
+
+      .eyebrow {
+        margin: 0 0 1.4rem;
+        color: var(--brown);
+        font-size: clamp(1.2rem, 2.5vw, 2rem);
+        font-weight: 500;
+        letter-spacing: 0.015em;
+        line-height: 1.2;
+        text-transform: uppercase;
+      }
+
+      .intro-copy > p:last-child {
+        max-width: 34rem;
+        margin: 0;
+        font-size: clamp(1.1rem, 2.35vw, 1.8rem);
+        line-height: 1.48;
+      }
+
+      .hero {
+        position: relative;
+        min-height: clamp(28rem, 57vw, 48rem);
+        overflow: hidden;
+        isolation: isolate;
+        border-radius: clamp(1.5rem, 4vw, 3rem);
+        background: linear-gradient(180deg, #8895ad 0%, #b6a9a7 55%, #333443 100%);
+      }
+
+      .hero::before {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        background-image:
+          linear-gradient(90deg, rgb(22 26 39 / 5%), rgb(22 26 39 / 15%)),
+          url("https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=2200&q=85");
+        background-position: center;
+        background-size: cover;
+        content: "";
+      }
+
+      .hero::after {
+        position: absolute;
+        z-index: -1;
+        inset: 38% 0 0;
+        background: linear-gradient(180deg, transparent, rgb(13 18 28 / 48%));
+        content: "";
+      }
+
+      .portrait,
+      .portrait-fallback {
+        position: absolute;
+        right: clamp(0.5rem, 4vw, 3.5rem);
+        bottom: 0;
+        width: min(46%, 27rem);
+        height: 94%;
+      }
+
+      .portrait {
+        object-fit: cover;
+        object-position: center top;
+        filter: grayscale(1) contrast(1.08);
+        mix-blend-mode: luminosity;
+        mask-image: linear-gradient(#000 84%, transparent 100%);
+      }
+
+      .portrait-fallback {
+        background:
+          radial-gradient(ellipse 15% 8% at 55% 15%, #171719 98%, transparent 100%),
+          radial-gradient(ellipse 12% 14% at 55% 28%, #b9a393 98%, transparent 100%),
+          radial-gradient(ellipse 31% 38% at 55% 80%, #25252a 98%, transparent 100%);
+        filter: grayscale(1);
+        mask-image: linear-gradient(#000 84%, transparent 100%);
+      }
+
+      .welcome-card {
+        position: absolute;
+        z-index: 1;
+        bottom: clamp(1rem, 3vw, 2.5rem);
+        left: clamp(1rem, 5vw, 4.5rem);
+        width: min(54%, 35rem);
+        padding: clamp(1.1rem, 3vw, 2.2rem);
+        border-radius: clamp(1.2rem, 3vw, 2rem);
+        background: var(--paper);
+        box-shadow: 0 1rem 2.5rem rgb(16 17 23 / 20%);
+      }
+
+      .welcome-byline {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+        font-weight: 800;
+      }
+
+      .welcome-initial {
+        color: var(--ink);
+        font-family: Georgia, serif;
+        font-size: 2.7rem;
+        line-height: 0.8;
+      }
+
+      .welcome-card h2 {
+        margin: 0 0 0.45rem;
+        font-size: clamp(1rem, 1.6vw, 1.3rem);
+        line-height: 1.3;
+      }
+
+      .welcome-card p {
+        margin: 0 0 1rem;
+        color: #302c2a;
+        font-size: clamp(0.9rem, 1.45vw, 1.1rem);
+        line-height: 1.5;
+      }
+
+      .learn-more {
+        display: flex;
+        min-height: 3.2rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.5rem 1.4rem;
+        border-radius: 999px;
+        background: var(--brown);
+        color: white;
+        font-size: 0.9rem;
+        font-weight: 800;
+        text-decoration: none;
+        transition: background-color 180ms ease, transform 180ms ease;
+      }
+
+      .learn-more:hover {
+        transform: translateY(-2px);
+        background: #614725;
+      }
+
+      .learn-more svg {
+        width: 2.5rem;
+        flex: 0 0 auto;
+      }
+
+      .signature {
+        margin: 0;
+        padding: 0.8rem 1rem 0;
+        color: #181415;
+        font-family: "Brush Script MT", "Segoe Script", cursive;
+        font-size: clamp(1.3rem, 2.4vw, 2rem);
+        font-style: italic;
+        text-align: right;
+      }
+
+      .find-heading {
+        margin: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem);
+        color: #f3e8eb;
+        font-size: clamp(2.2rem, 7.3vw, 6.8rem);
+        font-weight: 900;
+        letter-spacing: -0.055em;
+        line-height: 0.95;
+        text-align: center;
+        text-wrap: balance;
+      }
+
+      .callout {
+        position: absolute;
+        top: 8.2rem;
+        right: max(1rem, calc((100% - var(--page-width)) / 2 + var(--gutter)));
+        z-index: 2;
+        width: min(31rem, 42vw);
+        padding: 1.65rem 2rem;
+        border-radius: 1.7rem;
+        background: white;
+        box-shadow: 0 0.8rem 2rem rgb(39 23 32 / 12%);
+        font-size: clamp(1.1rem, 2.1vw, 1.85rem);
+        font-weight: 800;
+        line-height: 1.35;
+        text-align: center;
+      }
+
+      .callout::before {
+        position: absolute;
+        top: -2rem;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-right: 1.5rem solid transparent;
+        border-bottom: 2.1rem solid white;
+        border-left: 1.5rem solid transparent;
+        content: "";
+        transform: translateX(-50%);
+      }
+
+      .birds {
+        position: absolute;
+        top: 2.5rem;
+        left: max(1rem, calc((100% - var(--page-width)) / 2 + 16%));
+        display: flex;
+        gap: clamp(1.2rem, 5vw, 4rem);
+        align-items: center;
+        transform: rotate(-4deg);
+      }
+
+      .birds svg {
+        width: clamp(2.5rem, 5vw, 4.5rem);
+        fill: #0b090b;
+      }
+
+      .birds svg:nth-child(2) {
+        transform: translateY(1.5rem) rotate(12deg) scale(0.8);
+      }
+
+      .birds svg:nth-child(3) {
+        transform: translateY(-0.7rem) rotate(-9deg) scale(1.1);
+      }
+
+      .birds svg:nth-child(4) {
+        transform: translateY(-2.5rem) rotate(7deg) scale(1.3);
+      }
+
+      .section {
+        width: min(100% - 2rem, var(--page-width));
+        margin: 0 auto;
+        padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+      }
+
+      .section-kicker {
+        margin: 0 0 0.8rem;
+        color: #f5e8ed;
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .section-title {
+        margin: 0 0 2rem;
+        color: white;
+        font-size: clamp(2.4rem, 5vw, 4.5rem);
+        letter-spacing: -0.065em;
+        line-height: 1;
+      }
+
+      .design-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(0.8rem, 2vw, 1.6rem);
+      }
+
+      .design-card {
+        min-height: clamp(14rem, 29vw, 24rem);
+        overflow: hidden;
+        border-radius: 1.6rem;
+        background: var(--paper);
+        box-shadow: 0 1rem 2.8rem rgb(56 33 44 / 14%);
+      }
+
+      .design-art {
+        display: grid;
+        min-height: inherit;
+        place-items: center;
+        padding: clamp(1rem, 4vw, 2.5rem);
+      }
+
+      .design-art.poster {
+        background: #e8c8b6;
+      }
+
+      .poster-sheet {
+        display: grid;
+        width: 78%;
+        aspect-ratio: 0.78;
+        align-content: space-between;
+        padding: 1.2rem;
+        transform: rotate(-5deg);
+        background: #b9553e;
+        color: #fff4df;
+        box-shadow: 0 1rem 2rem rgb(45 31 23 / 18%);
+      }
+
+      .poster-sheet strong {
+        font-size: clamp(1.5rem, 3.5vw, 3.5rem);
+        letter-spacing: -0.08em;
+        line-height: 0.88;
+        text-transform: uppercase;
+      }
+
+      .poster-sheet span {
+        justify-self: end;
+        font-family: Georgia, serif;
+        font-size: 0.8rem;
+        font-style: italic;
+      }
+
+      .design-art.branding {
+        background: #d4d5c4;
+      }
+
+      .brand-card {
+        display: grid;
+        width: 82%;
+        aspect-ratio: 1;
+        place-content: center;
+        justify-items: center;
+        border-radius: 50%;
+        background: #e8e4d8;
+        color: #2f4639;
+        box-shadow: 0 1.2rem 2rem rgb(30 43 36 / 12%);
+      }
+
+      .brand-card b {
+        font-family: Georgia, serif;
+        font-size: clamp(3.5rem, 7vw, 6.5rem);
+        font-weight: 400;
+        line-height: 1;
+      }
+
+      .brand-card span {
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+      }
+
+      .design-art.social {
+        background: #d6d8e0;
+      }
+
+      .social-stack {
+        display: grid;
+        width: 78%;
+        aspect-ratio: 0.9;
+        align-content: space-between;
+        padding: 1.2rem;
+        transform: rotate(4deg);
+        background: #2b405c;
+        color: #f5eee1;
+        box-shadow: 0 1rem 2rem rgb(31 39 51 / 18%);
+      }
+
+      .social-stack span {
+        color: #f1ad68;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+      }
+
+      .social-stack strong {
+        max-width: 6ch;
+        font-size: clamp(1.7rem, 3.7vw, 3.5rem);
+        letter-spacing: -0.07em;
+        line-height: 0.9;
+        text-transform: uppercase;
+      }
+
+      .card-label {
+        padding: 1rem 1.3rem 1.25rem;
+        font-size: 0.95rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .about {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr);
+        align-items: center;
+        gap: clamp(2rem, 7vw, 6rem);
+        padding: clamp(2rem, 5vw, 4.5rem);
+        border-radius: 2rem;
+        background: var(--paper);
+      }
+
+      .about .section-kicker {
+        color: var(--brown);
+      }
+
+      .about .section-title {
+        margin-bottom: 1.2rem;
+        color: var(--ink);
+      }
+
+      .about-copy {
+        max-width: 38rem;
+        margin: 0;
+        color: #393333;
+        font-size: clamp(1rem, 1.8vw, 1.25rem);
+        line-height: 1.7;
+      }
+
+      .about-note {
+        padding: clamp(1.4rem, 4vw, 2.5rem);
+        border-left: 4px solid #b9583d;
+        background: #f2eeea;
+        font-family: Georgia, serif;
+        font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+        font-style: italic;
+        line-height: 1.45;
+      }
+
+      .site-footer {
+        width: min(100% - 2rem, var(--page-width));
+        margin: 0 auto;
+        padding: 1rem var(--gutter) 3rem;
+        color: #f8eff2;
+        font-size: 0.85rem;
+        text-align: center;
+      }
+
+      @media (min-width: 1500px) {
+        .site-header {
+          min-height: 9rem;
+        }
+
+        .pill-button {
+          min-height: 4.5rem;
+        }
+
+        .callout {
+          top: 9rem;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .site-header {
+          min-height: 5.5rem;
+          padding: 0.75rem 0.25rem;
+        }
+
+        .pill-button {
+          min-height: 3.25rem;
+          font-size: 0.8rem;
+        }
+
+        .for-you {
+          min-width: 8rem;
+          padding: 0 1rem;
+        }
+
+        .menu-toggle {
+          width: 3.75rem;
+          height: 3.25rem;
+          padding: 0 0.75rem;
+        }
+
+        .menu-icon {
+          width: 2rem;
+          gap: 0.34rem;
+        }
+
+        .menu-icon span {
+          height: 3px;
+        }
+
+        .intro {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+          padding-bottom: 2rem;
+        }
+
+        .brand {
+          margin-bottom: 1.7rem;
+        }
+
+        .brand-mark {
+          width: 3.2rem;
+          height: 3.35rem;
+          font-size: 2.6rem;
+        }
+
+        .intro-copy {
+          padding-top: 0.5rem;
+        }
+
+        .eyebrow {
+          margin-bottom: 0.7rem;
+        }
+
+        .intro-copy > p:last-child {
+          max-width: 40rem;
+        }
+
+        .callout {
+          top: 6.2rem;
+          right: 1rem;
+          width: min(16rem, 52vw);
+          padding: 0.8rem 1rem;
+          border-radius: 1rem;
+          font-size: clamp(0.78rem, 2.5vw, 1rem);
+        }
+
+        .callout::before {
+          top: -1.3rem;
+          border-right-width: 1rem;
+          border-bottom-width: 1.4rem;
+          border-left-width: 1rem;
+        }
+
+        .birds {
+          top: 2rem;
+          left: 1.2rem;
+          gap: 0.7rem;
+        }
+
+        .birds svg {
+          width: 2rem;
+        }
+
+        .hero {
+          min-height: clamp(29rem, 92vw, 40rem);
+        }
+
+        .portrait,
+        .portrait-fallback {
+          right: -0.5rem;
+          width: 58%;
+          height: 76%;
+        }
+
+        .welcome-card {
+          bottom: 1rem;
+          left: 1rem;
+          width: min(78%, 28rem);
+        }
+
+        .find-heading {
+          font-size: clamp(2.25rem, 8.6vw, 4rem);
+        }
+
+        .design-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .design-card {
+          min-height: 0;
+        }
+
+        .design-art {
+          min-height: 19rem;
+        }
+
+        .poster-sheet {
+          width: min(58%, 16rem);
+        }
+
+        .brand-card {
+          width: min(60%, 16rem);
+        }
+
+        .social-stack {
+          width: min(58%, 16rem);
+        }
+
+        .about {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .page,
+        .section,
+        .site-footer {
+          width: min(100% - 1rem, var(--page-width));
+        }
+
+        .page {
+          padding-right: 1rem;
+          padding-left: 1rem;
+        }
+
+        .site-header {
+          width: min(100% - 1rem, var(--page-width));
+        }
+
+        h1 {
+          font-size: clamp(2.65rem, 12vw, 3.5rem);
+        }
+
+        .hero {
+          min-height: 34rem;
+        }
+
+        .hero::before {
+          background-position: 42% center;
+        }
+
+        .portrait,
+        .portrait-fallback {
+          right: -1.5rem;
+          width: 70%;
+          height: 68%;
+        }
+
+        .welcome-card {
+          width: calc(100% - 2rem);
+          padding: 1rem;
+        }
+
+        .welcome-card p {
+          max-width: 29ch;
+        }
+
+        .callout {
+          top: 5.8rem;
+          width: 9.8rem;
+          font-size: 0.74rem;
+        }
+
+        .birds {
+          top: 1.9rem;
+          gap: 0.25rem;
+        }
+
+        .birds svg {
+          width: 1.6rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-actions">
+        <a class="pill-button for-you" href="#gallery">FOR YOU</a>
+        <button
+          class="pill-button menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <span class="menu-icon" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <div class="callout" aria-label="Designs for every kind of project">
+      all kinds of designs are available, find the one you like
+    </div>
+
+    <div class="birds" aria-hidden="true">
+      <svg viewBox="0 0 64 36"><path d="M1 5c15 1 23 7 31 19C39 14 49 8 63 5 53 13 44 21 34 31c-2 2-4 2-6 0C20 20 12 12 1 5Z"/></svg>
+      <svg viewBox="0 0 64 36"><path d="M1 5c15 1 23 7 31 19C39 14 49 8 63 5 53 13 44 21 34 31c-2 2-4 2-6 0C20 20 12 12 1 5Z"/></svg>
+      <svg viewBox="0 0 64 36"><path d="M1 5c15 1 23 7 31 19C39 14 49 8 63 5 53 13 44 21 34 31c-2 2-4 2-6 0C20 20 12 12 1 5Z"/></svg>
+      <svg viewBox="0 0 64 36"><path d="M1 5c15 1 23 7 31 19C39 14 49 8 63 5 53 13 44 21 34 31c-2 2-4 2-6 0C20 20 12 12 1 5Z"/></svg>
+    </div>
+
+    <div
+      class="menu-backdrop"
+      id="menu"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="menu-title"
+    >
+      <nav class="menu-panel" aria-label="Main navigation">
+        <p id="menu-title">Riyaz Zayir · Graphic designer</p>
+        <ul>
+          <li><a href="#main">Home</a></li>
+          <li><a href="#gallery">Designs</a></li>
+          <li><a href="#about">About Riyaz</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main" class="page">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <a class="brand" href="#main" aria-label="Riyaz Zayir home">
+            <span class="brand-mark" aria-hidden="true">R</span>
+            <span class="brand-name">RIYAZ ZAYIR</span>
+          </a>
+          <h1 id="page-title">Create your first <span>creative design</span></h1>
+        </div>
+        <div class="intro-copy">
+          <p class="eyebrow">Designer name Riyaz Zayir</p>
+          <p>Hello! My name is Riyaz. I create easy-to-use, creative designs for people with ideas to share.</p>
+        </div>
+      </section>
+
+      <section class="hero" aria-label="Welcome to Riyaz Zayir's design portfolio">
+        <div class="portrait-fallback" role="img" aria-label="Portrait of a smiling man" hidden></div>
+        <img
+          class="portrait"
+          src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=85"
+          alt="Portrait of a smiling man"
+          fetchpriority="high"
+        >
+        <div class="welcome-card">
+          <div class="welcome-byline"><span class="welcome-initial" aria-hidden="true">R</span><span>riyaz</span></div>
+          <h2>Hi, you all are welcome to this page.</h2>
+          <p>I share creative designs you can explore and recreate. Thanks for visiting my page.</p>
+          <a class="learn-more" href="#about">
+            <span>LEARN MORE</span>
+            <svg viewBox="0 0 48 24" fill="none" aria-hidden="true">
+              <path d="M2 12h42M33 2l11 10-11 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+      <p class="signature" aria-label="Signature: Riyaz Zayir">riyaz zayir</p>
+    </main>
+
+    <h2 class="find-heading">FIND MY CREATIVE DESIGN</h2>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <p class="section-kicker">A few things I love making</p>
+      <h2 class="section-title" id="gallery-title">Made to make you look twice.</h2>
+      <div class="design-grid">
+        <article class="design-card">
+          <div class="design-art poster" aria-hidden="true">
+            <div class="poster-sheet">
+              <strong>Make<br>some<br>noise.</strong>
+              <span>Ideas in full colour</span>
+            </div>
+          </div>
+          <div class="card-label">Posters &amp; campaigns</div>
+        </article>
+        <article class="design-card">
+          <div class="design-art branding" aria-hidden="true">
+            <div class="brand-card"><b>O</b><span>ORIGIN · EST. 2024</span></div>
+          </div>
+          <div class="card-label">Brand identity</div>
+        </article>
+        <article class="design-card">
+          <div class="design-art social" aria-hidden="true">
+            <div class="social-stack">
+              <span>STUDIO NOTES — 01</span>
+              <strong>Good things grow.</strong>
+              <span>MAKE SPACE FOR IDEAS</span>
+            </div>
+          </div>
+          <div class="card-label">Social &amp; digital</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="about">
+        <div>
+          <p class="section-kicker">A little about me</p>
+          <h2 class="section-title" id="about-title">Hello, I’m Riyaz.</h2>
+          <p class="about-copy">I’m a graphic designer who enjoys turning ideas into clear, thoughtful visuals. From a first spark to the final details, I want every design to feel useful, memorable, and made with care.</p>
+        </div>
+        <blockquote class="about-note">“Good design makes a little room for wonder.”</blockquote>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Made with care by Riyaz Zayir · Graphic designer</p>
+    </footer>
+
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const menu = document.querySelector("#menu");
+      const menuLinks = menu.querySelectorAll("a");
+      const portrait = document.querySelector(".portrait");
+      const portraitFallback = document.querySelector(".portrait-fallback");
+
+      function showPortraitFallback() {
+        portrait.hidden = true;
+        portraitFallback.hidden = false;
+      }
+
+      if (portrait.complete && portrait.naturalWidth === 0) {
+        showPortraitFallback();
+      } else {
+        portrait.addEventListener("error", showPortraitFallback, { once: true });
+      }
+
+      function closeMenu({ returnFocus = true } = {}) {
+        menu.hidden = true;
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+        document.body.classList.remove("menu-open");
+        if (returnFocus) menuToggle.focus();
+      }
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        if (isOpen) {
+          closeMenu();
+          return;
+        }
+        menu.hidden = false;
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.setAttribute("aria-label", "Close menu");
+        document.body.classList.add("menu-open");
+        menuLinks[0].focus();
+      });
+
+      menuLinks.forEach((link) => {
+        link.addEventListener("click", () => closeMenu({ returnFocus: false }));
+      });
+
+      menu.addEventListener("click", (event) => {
+        if (event.target === menu) closeMenu();
+      });
+
+      menu.addEventListener("keydown", (event) => {
+        if (event.key !== "Tab") return;
+        const firstLink = menuLinks[0];
+        const lastLink = menuLinks[menuLinks.length - 1];
+        if (event.shiftKey && document.activeElement === firstLink) {
+          event.preventDefault();
+          lastLink.focus();
+        } else if (!event.shiftKey && document.activeElement === lastLink) {
+          event.preventDefault();
+          firstLink.focus();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !menu.hidden) closeMenu();
+      });
+    </script>
+  </body>
+</html>
