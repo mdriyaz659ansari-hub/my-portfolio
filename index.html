@@ -1,25 +1,42 @@
-
-      <!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#a77d91">
-    <meta name="description" content="Meet Riyaz Zayir, a graphic designer creating thoughtful, easy-to-use visual design.">
-    <title>Riyaz Zayir — Graphic Designer</title>
+    <meta name="theme-color" content="#0b0c10">
+    <meta
+      name="description"
+      content="Riyaz Zayir — Graphic & UI Designer crafting clean user interfaces, brand identities, and modern visual designs."
+    >
+    <title>Riyaz Zayir — Graphic &amp; UI Designer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+
     <style>
       :root {
-        color-scheme: light;
-        --mauve: #a77d91;
-        --mauve-dark: #795868;
-        --ink: #111010;
-        --paper: #fffefa;
-        --brown: #806037;
-        --muted: #665a5d;
-        --page-width: 1440px;
-        --gutter: clamp(1rem, 5vw, 4.5rem);
-        font-family: Arial, Helvetica, sans-serif;
-        font-synthesis: none;
+        color-scheme: dark;
+        --bg: #0b0c10;
+        --bg-elevated: #12141c;
+        --surface: rgba(255, 255, 255, 0.04);
+        --surface-hover: rgba(255, 255, 255, 0.075);
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.18);
+        --text: #f5f3ef;
+        --muted: #9da3b4;
+        --accent: #e06d4f;
+        --accent-soft: #f2a07b;
+        --accent-glow: rgba(224, 109, 79, 0.22);
+        --success: #34d399;
+        --radius-lg: 1.5rem;
+        --radius-md: 1rem;
+        --max-width: 1200px;
+        --gutter: clamp(1rem, 4vw, 2.5rem);
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         text-rendering: optimizeLegibility;
       }
 
@@ -33,23 +50,32 @@
 
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: 2rem;
+        scroll-padding-top: 5.5rem;
       }
 
       body {
         min-width: 320px;
         margin: 0;
-        color: var(--ink);
+        color: var(--text);
         background:
-          radial-gradient(ellipse at 50% 100%, rgb(79 51 67 / 32%), transparent 42%),
-          var(--mauve);
+          radial-gradient(circle at 12% 8%, rgba(224, 109, 79, 0.14), transparent 34%),
+          radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.12), transparent 36%),
+          var(--bg);
+        line-height: 1.6;
+        overflow-x: hidden;
       }
 
-      body.menu-open {
+      body.no-scroll {
         overflow: hidden;
       }
 
       a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
         color: inherit;
       }
 
@@ -59,95 +85,171 @@
       }
 
       :focus-visible {
-        outline: 3px solid #bd673f;
-        outline-offset: 5px;
+        outline: 2px solid var(--accent-soft);
+        outline-offset: 4px;
       }
 
       .skip-link {
         position: fixed;
-        z-index: 20;
+        z-index: 100;
         top: 1rem;
         left: 1rem;
-        padding: 0.8rem 1rem;
-        transform: translateY(-180%);
-        border-radius: 0.5rem;
-        background: var(--paper);
+        padding: 0.7rem 1rem;
+        border-radius: 0.6rem;
+        background: var(--text);
+        color: var(--bg);
         font-weight: 700;
+        transform: translateY(-200%);
       }
 
       .skip-link:focus {
         transform: translateY(0);
       }
 
+      .container {
+        width: min(100% - 2 * var(--gutter), var(--max-width));
+        margin-inline: auto;
+      }
+
+      /* ===== HEADER / NAVBAR ===== */
       .site-header {
-        position: relative;
-        z-index: 5;
-        display: flex;
-        width: min(100% - 2rem, var(--page-width));
-        min-height: 7.25rem;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 1.25rem;
-        margin: 0 auto;
-        padding: 1.25rem var(--gutter);
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        background: rgba(11, 12, 16, 0.72);
+        border-bottom: 1px solid transparent;
+        transition: border-color 200ms ease, background-color 200ms ease;
       }
 
-      .header-actions {
-        display: flex;
-        gap: clamp(0.65rem, 2vw, 1.5rem);
-        align-items: center;
+      .site-header.scrolled {
+        background: rgba(11, 12, 16, 0.9);
+        border-bottom-color: var(--border);
       }
 
-      .pill-button {
+      .nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 4.75rem;
+        gap: 1rem;
+      }
+
+      .brand {
         display: inline-flex;
-        min-height: 4rem;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        font-size: 0.9rem;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 2.35rem;
+        height: 2.35rem;
+        border-radius: 0.75rem;
+        background: linear-gradient(135deg, var(--accent), #b94a32);
+        color: #fff;
+        font-size: 1.2rem;
+        font-weight: 800;
+        box-shadow: 0 8px 24px var(--accent-glow);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav-links a {
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: var(--muted);
+        transition: color 180ms ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .btn {
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        border: 0;
+        gap: 0.55rem;
+        min-height: 2.9rem;
+        padding: 0 1.35rem;
         border-radius: 999px;
-        background: #555456;
-        color: white;
+        border: 1px solid transparent;
+        font-size: 0.9rem;
+        font-weight: 700;
         cursor: pointer;
-        font: inherit;
-        font-size: clamp(0.9rem, 1.5vw, 1.3rem);
-        font-weight: 800;
-        letter-spacing: 0.025em;
-        text-decoration: none;
-        transition: background-color 180ms ease, transform 180ms ease;
+        transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
       }
 
-      .pill-button:hover {
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), #c85237);
+        color: #fff;
+        box-shadow: 0 10px 26px var(--accent-glow);
+      }
+
+      .btn-primary:hover {
         transform: translateY(-2px);
-        background: #39383a;
+        box-shadow: 0 14px 32px rgba(224, 109, 79, 0.34);
       }
 
-      .for-you {
-        min-width: clamp(9.5rem, 14vw, 12rem);
-        padding: 0 1.6rem;
+      .btn-ghost {
+        background: var(--surface);
+        border-color: var(--border);
+        color: var(--text);
+      }
+
+      .btn-ghost:hover {
+        transform: translateY(-2px);
+        background: var(--surface-hover);
+        border-color: var(--border-strong);
       }
 
       .menu-toggle {
-        width: clamp(4.25rem, 9.5vw, 8.5rem);
-        height: 4rem;
-        padding: 0 1.1rem;
+        display: none;
+        width: 2.85rem;
+        height: 2.85rem;
+        padding: 0;
+        border-radius: 0.85rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        place-items: center;
+        cursor: pointer;
       }
 
       .menu-icon {
         display: grid;
-        width: 2.5rem;
-        gap: 0.43rem;
+        gap: 5px;
+        width: 1.25rem;
       }
 
       .menu-icon span {
         display: block;
-        height: 4px;
-        border-radius: 4px;
-        background: white;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--text);
         transition: transform 180ms ease, opacity 180ms ease;
       }
 
       .menu-toggle[aria-expanded="true"] .menu-icon span:first-child {
-        transform: translateY(9px) rotate(45deg);
+        transform: translateY(7px) rotate(45deg);
       }
 
       .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) {
@@ -155,738 +257,990 @@
       }
 
       .menu-toggle[aria-expanded="true"] .menu-icon span:last-child {
-        transform: translateY(-9px) rotate(-45deg);
+        transform: translateY(-7px) rotate(-45deg);
       }
 
+      /* Mobile Menu Drawer */
       .menu-backdrop {
         position: fixed;
-        z-index: 10;
         inset: 0;
+        z-index: 60;
         display: grid;
         place-items: center;
-        padding: 1.5rem;
-        background: rgb(28 20 25 / 55%);
-        backdrop-filter: blur(7px);
+        padding: 1.25rem;
+        background: rgba(7, 8, 12, 0.76);
+        backdrop-filter: blur(12px);
       }
 
       .menu-panel {
-        width: min(100%, 38rem);
-        padding: clamp(2rem, 7vw, 4.5rem);
-        border-radius: 2rem;
-        background: var(--paper);
-        box-shadow: 0 2rem 5rem rgb(25 14 20 / 25%);
+        width: min(100%, 24rem);
+        padding: 2rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       }
 
-      .menu-panel p {
-        margin: 0 0 1.5rem;
-        color: var(--brown);
-        font-size: 0.8rem;
-        font-weight: 800;
-        letter-spacing: 0.18em;
+      .menu-panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
       }
 
-      .menu-panel ul {
-        display: grid;
-        gap: 0.7rem;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .menu-panel a {
-        display: inline-block;
-        padding: 0.25rem 0;
-        font-size: clamp(2rem, 7vw, 3.6rem);
-        font-weight: 800;
-        letter-spacing: -0.06em;
-        text-decoration: none;
-      }
-
-      .menu-panel a:hover {
-        color: var(--brown);
-      }
-
-      .page {
-        width: min(100% - 2rem, var(--page-width));
-        margin: 0 auto;
-        padding: clamp(1.4rem, 3vw, 2.8rem) var(--gutter) 1.5rem;
-        background:
-          linear-gradient(180deg, #d4d3d0 0, #fff 22%, #fff 86%, #f6f4f2 100%);
-        box-shadow: 0 1.5rem 4rem rgb(56 33 44 / 14%);
-      }
-
-      .intro {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.98fr);
-        align-items: center;
-        gap: clamp(2rem, 5vw, 5rem);
-        padding: 0 0 clamp(2.5rem, 5vw, 4.6rem);
-      }
-
-      .brand {
-        display: inline-grid;
-        justify-items: center;
-        width: max-content;
-        margin-bottom: clamp(2.5rem, 5vw, 4rem);
-        color: #25263d;
-        text-decoration: none;
-      }
-
-      .brand-mark {
-        display: grid;
-        width: 4rem;
-        height: 4.15rem;
-        place-items: center;
-        border-radius: 1.25rem 1.25rem 0.25rem 0.25rem;
-        background: #b9583d;
-        color: #f9f8f5;
-        font-size: 3.3rem;
-        font-weight: 800;
+      .menu-close {
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        cursor: pointer;
+        font-size: 1.2rem;
         line-height: 1;
       }
 
-      .brand-name {
-        margin-top: 0.7rem;
-        padding-top: 0.65rem;
-        border-top: 2px solid #b9583d;
-        font-size: 0.75rem;
-        font-weight: 800;
-        letter-spacing: 0.27em;
-      }
-
-      h1 {
-        max-width: 11ch;
+      .menu-panel ul {
+        list-style: none;
         margin: 0;
-        font-size: clamp(3rem, 7.4vw, 6.9rem);
-        font-weight: 900;
-        letter-spacing: -0.075em;
-        line-height: 0.98;
-        text-shadow: 0 0.14rem 0.35rem rgb(0 0 0 / 17%);
+        padding: 0;
+        display: grid;
+        gap: 0.45rem;
       }
 
-      h1 span {
+      .menu-panel a {
         display: block;
-        margin-top: 0.15em;
-        color: var(--brown);
+        padding: 0.7rem 0.25rem;
+        font-size: 1.55rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        border-bottom: 1px solid var(--border);
+        transition: color 160ms ease, padding-left 160ms ease;
       }
 
-      .intro-copy {
-        padding-top: clamp(1.5rem, 4vw, 3.5rem);
+      .menu-panel li:last-child a {
+        border-bottom: 0;
       }
 
-      .eyebrow {
-        margin: 0 0 1.4rem;
-        color: var(--brown);
-        font-size: clamp(1.2rem, 2.5vw, 2rem);
-        font-weight: 500;
-        letter-spacing: 0.015em;
-        line-height: 1.2;
-        text-transform: uppercase;
+      .menu-panel a:hover {
+        color: var(--accent-soft);
+        padding-left: 0.4rem;
       }
 
-      .intro-copy > p:last-child {
-        max-width: 34rem;
-        margin: 0;
-        font-size: clamp(1.1rem, 2.35vw, 1.8rem);
-        line-height: 1.48;
-      }
-
+      /* ===== HERO SECTION ===== */
       .hero {
-        position: relative;
-        min-height: clamp(28rem, 57vw, 48rem);
-        overflow: hidden;
-        isolation: isolate;
-        border-radius: clamp(1.5rem, 4vw, 3rem);
-        background: linear-gradient(180deg, #8895ad 0%, #b6a9a7 55%, #333443 100%);
+        padding: clamp(2.5rem, 6vw, 4.75rem) 0 clamp(3rem, 7vw, 5.5rem);
       }
 
-      .hero::before {
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 4.5rem);
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.42rem 0.9rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 1.35rem;
+      }
+
+      .status-dot {
+        width: 0.52rem;
+        height: 0.52rem;
+        border-radius: 50%;
+        background: var(--success);
+        box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+      }
+
+      .hero h1 {
+        margin: 0 0 1.2rem;
+        font-size: clamp(2.45rem, 5.6vw, 4.45rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.06;
+      }
+
+      .hero h1 .accent-word {
+        font-family: "Playfair Display", Georgia, serif;
+        font-style: italic;
+        font-weight: 600;
+        background: linear-gradient(120deg, var(--accent-soft), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-lead {
+        max-width: 34rem;
+        margin: 0 0 1.9rem;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.5vw, 1.15rem);
+        line-height: 1.7;
+      }
+
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-bottom: 2.2rem;
+      }
+
+      .hero-metrics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem 2.4rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 1.15rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .metric span {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      /* Portrait Showcase Card */
+      .portrait-stage {
+        position: relative;
+        border-radius: 1.85rem;
+        border: 1px solid var(--border);
+        background:
+          radial-gradient(circle at 50% 25%, rgba(224, 109, 79, 0.25), transparent 58%),
+          linear-gradient(180deg, #171a24 0%, #0f1118 100%);
+        min-height: clamp(24rem, 42vw, 33rem);
+        overflow: hidden;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      }
+
+      .portrait-grid-bg {
         position: absolute;
-        z-index: -2;
         inset: 0;
         background-image:
-          linear-gradient(90deg, rgb(22 26 39 / 5%), rgb(22 26 39 / 15%)),
-          url("https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=2200&q=85");
-        background-position: center;
-        background-size: cover;
-        content: "";
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 32px 32px;
+        mask-image: radial-gradient(circle at 50% 45%, #000 35%, transparent 80%);
       }
 
-      .hero::after {
+      .portrait-img {
         position: absolute;
-        z-index: -1;
-        inset: 38% 0 0;
-        background: linear-gradient(180deg, transparent, rgb(13 18 28 / 48%));
-        content: "";
-      }
-
-      .portrait,
-      .portrait-fallback {
-        position: absolute;
-                right: -1rem;
-            
-        bottom: 0;
-        width: min(46%, 27rem);
-        height: 94%;
-      }
-
-      .portrait {
+        inset: 0;
+        width: 100%;
+        height: 100%;
         object-fit: cover;
-        object-position: center 65%;
-        filter: grayscale(1) contrast(1.08);
-        
-        mask-image: linear-gradient(#000 84%, transparent 100%);
+        object-position: center 22%;
+        transition: transform 500ms ease;
+      }
+
+      .portrait-stage:hover .portrait-img {
+        transform: scale(1.03);
       }
 
       .portrait-fallback {
-        background:
-          radial-gradient(ellipse 15% 8% at 55% 15%, #171719 98%, transparent 100%),
-          radial-gradient(ellipse 12% 14% at 55% 28%, #b9a393 98%, transparent 100%),
-          radial-gradient(ellipse 31% 38% at 55% 80%, #25252a 98%, transparent 100%);
-        filter: grayscale(1);
-        mask-image: linear-gradient(#000 84%, transparent 100%);
-      }
-
-      .welcome-card {
         position: absolute;
-        z-index: 1;
-        bottom: clamp(1rem, 3vw, 2.5rem);
-        left: clamp(1rem, 5vw, 4.5rem);
-        width: min(54%, 35rem);
-        padding: clamp(1.1rem, 3vw, 2.2rem);
-        border-radius: clamp(1.2rem, 3vw, 2rem);
-        background: var(--paper);
-        box-shadow: 0 1rem 2.5rem rgb(16 17 23 / 20%);
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 2rem;
       }
 
-      .welcome-byline {
+      .fallback-avatar {
+        display: grid;
+        place-items: center;
+        width: 8.5rem;
+        height: 8.5rem;
+        border-radius: 50%;
+        border: 1px solid var(--border-strong);
+        background: linear-gradient(135deg, rgba(224, 109, 79, 0.25), rgba(255, 255, 255, 0.05));
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 3rem;
+        font-weight: 600;
+        color: var(--text);
+        margin: 0 auto 0.9rem;
+      }
+
+      .portrait-fade {
+        position: absolute;
+        inset: 45% 0 0;
+        background: linear-gradient(180deg, transparent, rgba(11, 12, 16, 0.92));
+        pointer-events: none;
+      }
+
+      .portrait-floating-card {
+        position: absolute;
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
         display: flex;
-        align-items: center;
-        gap: 0.8rem;
-        margin-bottom: 0.5rem;
-        font-size: 1.1rem;
-        font-weight: 800;
-      }
-
-      .welcome-initial {
-        color: var(--ink);
-        font-family: Georgia, serif;
-        font-size: 2.7rem;
-        line-height: 0.8;
-      }
-
-      .welcome-card h2 {
-        margin: 0 0 0.45rem;
-        font-size: clamp(1rem, 1.6vw, 1.3rem);
-        line-height: 1.3;
-      }
-
-      .welcome-card p {
-        margin: 0 0 1rem;
-        color: #302c2a;
-        font-size: clamp(0.9rem, 1.45vw, 1.1rem);
-        line-height: 1.5;
-      }
-
-      .learn-more {
-        display: flex;
-        min-height: 3.2rem;
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        padding: 0.5rem 1.4rem;
-        border-radius: 999px;
-        background: var(--brown);
-        color: white;
-        font-size: 0.9rem;
-        font-weight: 800;
-        text-decoration: none;
-        transition: background-color 180ms ease, transform 180ms ease;
+        padding: 0.95rem 1.15rem;
+        border-radius: 1.15rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(15, 17, 24, 0.78);
+        backdrop-filter: blur(12px);
       }
 
-      .learn-more:hover {
-        transform: translateY(-2px);
-        background: #614725;
+      .portrait-floating-card strong {
+        display: block;
+        font-size: 0.95rem;
       }
 
-      .learn-more svg {
-        width: 2.5rem;
-        flex: 0 0 auto;
+      .portrait-floating-card span {
+        font-size: 0.78rem;
+        color: var(--muted);
       }
 
-      .signature {
-        margin: 0;
-        padding: 0.8rem 1rem 0;
-        color: #181415;
-        font-family: "Brush Script MT", "Segoe Script", cursive;
-        font-size: clamp(1.3rem, 2.4vw, 2rem);
+      .signature-tag {
+        font-family: "Playfair Display", Georgia, serif;
         font-style: italic;
-        text-align: right;
+        font-size: 1.15rem;
+        color: var(--accent-soft);
+        white-space: nowrap;
       }
 
-      .find-heading {
-        margin: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem);
-        color: #f3e8eb;
-        font-size: clamp(2.2rem, 7.3vw, 6.8rem);
-        font-weight: 900;
-        letter-spacing: -0.055em;
-        line-height: 0.95;
-        text-align: center;
-        text-wrap: balance;
-      }
-
-      .callout {
-        position: absolute;
-        top: 8.2rem;
-        right: max(1rem, calc((100% - var(--page-width)) / 2 + var(--gutter)));
-        z-index: 2;
-        width: min(31rem, 42vw);
-        padding: 1.65rem 2rem;
-        border-radius: 1.7rem;
-        background: white;
-        box-shadow: 0 0.8rem 2rem rgb(39 23 32 / 12%);
-        font-size: clamp(1.1rem, 2.1vw, 1.85rem);
-        font-weight: 800;
-        line-height: 1.35;
-        text-align: center;
-      }
-
-      .callout::before {
-        position: absolute;
-        top: -2rem;
-        left: 50%;
-        width: 0;
-        height: 0;
-        border-right: 1.5rem solid transparent;
-        border-bottom: 2.1rem solid white;
-        border-left: 1.5rem solid transparent;
-        content: "";
-        transform: translateX(-50%);
-      }
-
-      .birds {
-        position: absolute;
-        top: 2.5rem;
-        left: max(1rem, calc((100% - var(--page-width)) / 2 + 16%));
-        display: flex;
-        gap: clamp(1.2rem, 5vw, 4rem);
-        align-items: center;
-        transform: rotate(-4deg);
-      }
-
-      .birds svg {
-        width: clamp(2.5rem, 5vw, 4.5rem);
-        fill: #0b090b;
-      }
-
-      .birds svg:nth-child(2) {
-        transform: translateY(1.5rem) rotate(12deg) scale(0.8);
-      }
-
-      .birds svg:nth-child(3) {
-        transform: translateY(-0.7rem) rotate(-9deg) scale(1.1);
-      }
-
-      .birds svg:nth-child(4) {
-        transform: translateY(-2.5rem) rotate(7deg) scale(1.3);
-      }
-
+      /* ===== SECTIONS COMMON ===== */
       .section {
-        width: min(100% - 2rem, var(--page-width));
-        margin: 0 auto;
-        padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+        padding: clamp(3.5rem, 7vw, 6rem) 0;
       }
 
-      .section-kicker {
-        margin: 0 0 0.8rem;
-        color: #f5e8ed;
-        font-size: 0.8rem;
-        font-weight: 800;
-        letter-spacing: 0.2em;
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.25rem;
+        margin-bottom: 2.25rem;
+      }
+
+      .kicker {
+        margin: 0 0 0.55rem;
+        color: var(--accent-soft);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
         text-transform: uppercase;
       }
 
       .section-title {
-        margin: 0 0 2rem;
-        color: white;
-        font-size: clamp(2.4rem, 5vw, 4.5rem);
-        letter-spacing: -0.065em;
-        line-height: 1;
+        margin: 0;
+        font-size: clamp(1.85rem, 3.8vw, 2.9rem);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.12;
       }
 
-      .design-grid {
+      /* ===== FILTER TABS & PORTFOLIO GRID ===== */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+      }
+
+      .filter-btn {
+        padding: 0.52rem 1rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 180ms ease;
+      }
+
+      .filter-btn:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+
+      .filter-btn.active {
+        background: var(--text);
+        color: var(--bg);
+        border-color: var(--text);
+      }
+
+      .work-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: clamp(0.8rem, 2vw, 1.6rem);
+        gap: 1.35rem;
       }
 
-      .design-card {
-        min-height: clamp(14rem, 29vw, 24rem);
+      .work-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
         overflow: hidden;
-        border-radius: 1.6rem;
-        background: var(--paper);
-        box-shadow: 0 1rem 2.8rem rgb(56 33 44 / 14%);
+        cursor: pointer;
+        transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
       }
 
-      .design-art {
+      .work-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--border-strong);
+        box-shadow: 0 22px 46px rgba(0, 0, 0, 0.4);
+      }
+
+      .work-visual {
+        position: relative;
+        height: 15.5rem;
         display: grid;
-        min-height: inherit;
         place-items: center;
-        padding: clamp(1rem, 4vw, 2.5rem);
+        padding: 1.4rem;
+        overflow: hidden;
       }
 
-      .design-art.poster {
-        background: #e8c8b6;
+      .work-body {
+        padding: 1.25rem 1.35rem 1.4rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        flex: 1;
+      }
+
+      .work-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent-soft);
+      }
+
+      .work-body h3 {
+        margin: 0.15rem 0 0;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .work-body p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+
+      /* --- Built-in Sleek Visual Mockups (No broken images!) --- */
+      /* 1. Mobile App UI Mockup */
+      .vis-app-ui {
+        background: linear-gradient(135deg, #171c2b, #0f1320);
+      }
+
+      .phone-mock {
+        width: 10.5rem;
+        padding: 0.8rem;
+        border-radius: 1.35rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: #0b0d14;
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+      }
+
+      .phone-notch {
+        width: 2.8rem;
+        height: 0.28rem;
+        margin: 0 auto 0.65rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .phone-card {
+        padding: 0.65rem;
+        border-radius: 0.75rem;
+        background: linear-gradient(135deg, var(--accent), #a8422b);
+        margin-bottom: 0.6rem;
+      }
+
+      .phone-card span {
+        display: block;
+        font-size: 0.56rem;
+        opacity: 0.85;
+      }
+
+      .phone-card strong {
+        font-size: 0.95rem;
+        letter-spacing: -0.02em;
+      }
+
+      .phone-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.32rem;
+        height: 3.1rem;
+        padding: 0.45rem;
+        border-radius: 0.65rem;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .phone-bars i {
+        flex: 1;
+        border-radius: 4px;
+        background: rgba(242, 160, 123, 0.45);
+      }
+
+      .phone-bars i:nth-child(4) {
+        background: var(--accent-soft);
+      }
+
+      /* 2. Web Interface Mockup */
+      .vis-web-ui {
+        background: linear-gradient(135deg, #1b1726, #11131d);
+      }
+
+      .browser-mock {
+        width: 100%;
+        max-width: 16.5rem;
+        border-radius: 0.85rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: #0d1017;
+        overflow: hidden;
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+      }
+
+      .browser-top {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.5rem 0.7rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .browser-top i {
+        width: 0.42rem;
+        height: 0.42rem;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.28);
+      }
+
+      .browser-body {
+        padding: 0.9rem;
+        display: grid;
+        gap: 0.6rem;
+      }
+
+      .browser-hero-line {
+        height: 0.65rem;
+        width: 68%;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0.35));
+      }
+
+      .browser-sub-line {
+        height: 0.42rem;
+        width: 48%;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .browser-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.45rem;
+        margin-top: 0.3rem;
+      }
+
+      .browser-cards div {
+        height: 3.1rem;
+        border-radius: 0.45rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .browser-cards div:first-child {
+        background: linear-gradient(135deg, rgba(224, 109, 79, 0.38), rgba(224, 109, 79, 0.1));
+      }
+
+      /* 3. Poster Art (Upgraded from original) */
+      .vis-poster {
+        background: linear-gradient(135deg, #2a1d19, #181316);
       }
 
       .poster-sheet {
         display: grid;
-        width: 78%;
+        width: 9.8rem;
         aspect-ratio: 0.78;
         align-content: space-between;
-        padding: 1.2rem;
-        transform: rotate(-5deg);
-        background: #b9553e;
-        color: #fff4df;
-        box-shadow: 0 1rem 2rem rgb(45 31 23 / 18%);
+        padding: 1rem;
+        transform: rotate(-4deg);
+        border-radius: 0.35rem;
+        background: #c85237;
+        color: #fff5e4;
+        box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+        transition: transform 240ms ease;
+      }
+
+      .work-card:hover .poster-sheet {
+        transform: rotate(0deg) scale(1.03);
       }
 
       .poster-sheet strong {
-        font-size: clamp(1.5rem, 3.5vw, 3.5rem);
-        letter-spacing: -0.08em;
-        line-height: 0.88;
+        font-size: 1.55rem;
+        letter-spacing: -0.06em;
+        line-height: 0.9;
         text-transform: uppercase;
       }
 
       .poster-sheet span {
         justify-self: end;
-        font-family: Georgia, serif;
-        font-size: 0.8rem;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 0.72rem;
         font-style: italic;
       }
 
-      .design-art.branding {
-        background: #d4d5c4;
+      /* 4. Brand Identity (Upgraded from original) */
+      .vis-branding {
+        background: linear-gradient(135deg, #1b221e, #121518);
       }
 
-      .brand-card {
+      .brand-emblem {
         display: grid;
-        width: 82%;
+        width: 10rem;
         aspect-ratio: 1;
         place-content: center;
         justify-items: center;
         border-radius: 50%;
-        background: #e8e4d8;
-        color: #2f4639;
-        box-shadow: 0 1.2rem 2rem rgb(30 43 36 / 12%);
+        background: #ebe6da;
+        color: #203229;
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4);
       }
 
-      .brand-card b {
-        font-family: Georgia, serif;
-        font-size: clamp(3.5rem, 7vw, 6.5rem);
-        font-weight: 400;
+      .brand-emblem b {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 3.4rem;
+        font-weight: 600;
         line-height: 1;
       }
 
-      .brand-card span {
-        font-size: 0.62rem;
+      .brand-emblem span {
+        font-size: 0.54rem;
         font-weight: 800;
         letter-spacing: 0.22em;
       }
 
-      .design-art.social {
-        background: #d6d8e0;
+      /* 5. Social & Digital (Upgraded from original) */
+      .vis-social {
+        background: linear-gradient(135deg, #152030, #0f131b);
       }
 
-      .social-stack {
+      .social-card-art {
         display: grid;
-        width: 78%;
-        aspect-ratio: 0.9;
+        width: 10.6rem;
+        aspect-ratio: 0.92;
         align-content: space-between;
-        padding: 1.2rem;
-        transform: rotate(4deg);
-        background: #2b405c;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        transform: rotate(3deg);
+        background: #233855;
         color: #f5eee1;
-        box-shadow: 0 1rem 2rem rgb(31 39 51 / 18%);
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+        transition: transform 240ms ease;
       }
 
-      .social-stack span {
-        color: #f1ad68;
-        font-size: 0.7rem;
+      .work-card:hover .social-card-art {
+        transform: rotate(0deg) scale(1.03);
+      }
+
+      .social-card-art span {
+        color: #f2a07b;
+        font-size: 0.58rem;
         font-weight: 800;
         letter-spacing: 0.16em;
       }
 
-      .social-stack strong {
-        max-width: 6ch;
-        font-size: clamp(1.7rem, 3.7vw, 3.5rem);
-        letter-spacing: -0.07em;
-        line-height: 0.9;
+      .social-card-art strong {
+        font-size: 1.45rem;
+        letter-spacing: -0.05em;
+        line-height: 0.95;
         text-transform: uppercase;
       }
 
-      .card-label {
-        padding: 1rem 1.3rem 1.25rem;
-        font-size: 0.95rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+      /* 6. UI Design System Kit */
+      .vis-system {
+        background: linear-gradient(135deg, #181a24, #101219);
       }
 
-      .about {
+      .ui-kit-board {
+        width: 100%;
+        max-width: 16rem;
+        padding: 1rem;
+        border-radius: 0.95rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
         display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr);
+        gap: 0.7rem;
+      }
+
+      .swatch-row {
+        display: flex;
+        gap: 0.45rem;
+      }
+
+      .swatch-row span {
+        flex: 1;
+        height: 1.85rem;
+        border-radius: 0.45rem;
+      }
+
+      .ui-controls-row {
+        display: flex;
         align-items: center;
-        gap: clamp(2rem, 7vw, 6rem);
-        padding: clamp(2rem, 5vw, 4.5rem);
-        border-radius: 2rem;
-        background: var(--paper);
+        justify-content: space-between;
+        gap: 0.6rem;
       }
 
-      .about .section-kicker {
-        color: var(--brown);
+      .mini-pill {
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.66rem;
+        font-weight: 700;
       }
 
-      .about .section-title {
-        margin-bottom: 1.2rem;
-        color: var(--ink);
+      .mini-toggle {
+        width: 2.3rem;
+        height: 1.25rem;
+        padding: 0.18rem;
+        border-radius: 999px;
+        background: rgba(52, 211, 153, 0.28);
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .mini-toggle i {
+        width: 0.88rem;
+        height: 0.88rem;
+        border-radius: 50%;
+        background: var(--success);
+      }
+
+      /* ===== SERVICES BENTO ===== */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.2rem;
+      }
+
+      .service-card {
+        padding: 1.6rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        transition: border-color 200ms ease, transform 200ms ease, background-color 200ms ease;
+      }
+
+      .service-card:hover {
+        transform: translateY(-4px);
+        background: var(--surface-hover);
+        border-color: var(--border-strong);
+      }
+
+      .service-icon {
+        display: grid;
+        place-items: center;
+        width: 2.85rem;
+        height: 2.85rem;
+        margin-bottom: 1.15rem;
+        border-radius: 0.85rem;
+        background: rgba(224, 109, 79, 0.14);
+        color: var(--accent-soft);
+      }
+
+      .service-card h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.08rem;
+        font-weight: 700;
+      }
+
+      .service-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      /* ===== ABOUT & SKILLS ===== */
+      .about-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: clamp(2rem, 5vw, 4rem);
+        padding: clamp(1.75rem, 4.5vw, 3.25rem);
+        border-radius: 1.85rem;
+        border: 1px solid var(--border);
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
       }
 
       .about-copy {
-        max-width: 38rem;
+        color: var(--muted);
+        font-size: 1.02rem;
+        line-height: 1.75;
+        margin: 1rem 0 1.5rem;
+      }
+
+      .quote-box {
         margin: 0;
-        color: #393333;
-        font-size: clamp(1rem, 1.8vw, 1.25rem);
+        padding: 1.15rem 1.35rem;
+        border-left: 3px solid var(--accent);
+        border-radius: 0 0.9rem 0.9rem 0;
+        background: rgba(255, 255, 255, 0.03);
+        font-family: "Playfair Display", Georgia, serif;
+        font-style: italic;
+        font-size: 1.18rem;
+        color: var(--text);
+      }
+
+      .skills-block h3 {
+        margin: 0 0 0.9rem;
+        font-size: 0.84rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-soft);
+      }
+
+      .skill-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .skill-pills span {
+        padding: 0.45rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .process-list {
+        display: grid;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .process-list li {
+        display: flex;
+        align-items: baseline;
+        gap: 0.85rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.85rem;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.025);
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .process-list b {
+        color: var(--accent-soft);
+        font-size: 0.82rem;
+      }
+
+      .process-list strong {
+        color: var(--text);
+      }
+
+      /* ===== CONTACT CTA ===== */
+      .contact-card {
+        text-align: center;
+        padding: clamp(2.4rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+        border-radius: 2rem;
+        border: 1px solid var(--border);
+        background:
+          radial-gradient(circle at 50% 0%, rgba(224, 109, 79, 0.22), transparent 60%),
+          var(--bg-elevated);
+      }
+
+      .contact-card p {
+        max-width: 34rem;
+        margin: 0.9rem auto 1.8rem;
+        color: var(--muted);
+      }
+
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.85rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .social-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.7rem;
+      }
+
+      .social-link {
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-weight: 600;
+        transition: all 180ms ease;
+      }
+
+      .social-link:hover {
+        color: var(--text);
+        border-color: var(--accent-soft);
+      }
+
+      /* ===== FOOTER ===== */
+      .site-footer {
+        padding: 2rem 0 3rem;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      /* ===== PROJECT DETAIL MODAL ===== */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: grid;
+        place-items: center;
+        padding: 1.25rem;
+        background: rgba(7, 8, 12, 0.78);
+        backdrop-filter: blur(10px);
+      }
+
+      .modal-card {
+        width: min(100%, 34rem);
+        padding: 1.8rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-elevated);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .modal-card h3 {
+        margin: 0.25rem 0 0;
+        font-size: 1.45rem;
+        letter-spacing: -0.02em;
+      }
+
+      .modal-desc {
+        margin: 0 0 1.25rem;
+        color: var(--muted);
         line-height: 1.7;
       }
 
-      .about-note {
-        padding: clamp(1.4rem, 4vw, 2.5rem);
-        border-left: 4px solid #b9583d;
-        background: #f2eeea;
-        font-family: Georgia, serif;
-        font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-        font-style: italic;
-        line-height: 1.45;
+      .modal-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
       }
 
-      .site-footer {
-        width: min(100% - 2rem, var(--page-width));
-        margin: 0 auto;
-        padding: 1rem var(--gutter) 3rem;
-        color: #f8eff2;
-        font-size: 0.85rem;
-        text-align: center;
+      .modal-tags span {
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        font-size: 0.78rem;
+        font-weight: 600;
       }
 
-      @media (min-width: 1500px) {
-        .site-header {
-          min-height: 9rem;
+      /* Scroll Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 550ms ease, transform 550ms ease;
+      }
+
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 980px) {
+        .hero-grid,
+        .about-card {
+          grid-template-columns: 1fr;
         }
 
-        .pill-button {
-          min-height: 4.5rem;
+        .work-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .callout {
-          top: 9rem;
+        .services-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .portrait-stage {
+          max-width: 28rem;
+          width: 100%;
+          margin-inline: auto;
         }
       }
 
-      @media (max-width: 760px) {
-        .site-header {
-          min-height: 5.5rem;
-          padding: 0.75rem 0.25rem;
-        }
-
-        .pill-button {
-          min-height: 3.25rem;
-          font-size: 0.8rem;
-        }
-
-        .for-you {
-          min-width: 8rem;
-          padding: 0 1rem;
+      @media (max-width: 720px) {
+        .nav-links,
+        .nav-cta-desktop {
+          display: none;
         }
 
         .menu-toggle {
-          width: 3.75rem;
-          height: 3.25rem;
-          padding: 0 0.75rem;
+          display: grid;
         }
 
-        .menu-icon {
-          width: 2rem;
-          gap: 0.34rem;
-        }
-
-        .menu-icon span {
-          height: 3px;
-        }
-
-        .intro {
-          grid-template-columns: 1fr;
-          gap: 1rem;
-          padding-bottom: 2rem;
-        }
-
-        .brand {
-          margin-bottom: 1.7rem;
-        }
-
-        .brand-mark {
-          width: 3.2rem;
-          height: 3.35rem;
-          font-size: 2.6rem;
-        }
-
-        .intro-copy {
-          padding-top: 0.5rem;
-        }
-
-        .eyebrow {
-          margin-bottom: 0.7rem;
-        }
-
-        .intro-copy > p:last-child {
-          max-width: 40rem;
-        }
-
-        .callout {
-          top: 6.2rem;
-          right: 1rem;
-          width: min(16rem, 52vw);
-          padding: 0.8rem 1rem;
-          border-radius: 1rem;
-          font-size: clamp(0.78rem, 2.5vw, 1rem);
-        }
-
-        .callout::before {
-          top: -1.3rem;
-          border-right-width: 1rem;
-          border-bottom-width: 1.4rem;
-          border-left-width: 1rem;
-        }
-
-        .birds {
-          top: 2rem;
-          left: 1.2rem;
-          gap: 0.7rem;
-        }
-
-        .birds svg {
-          width: 2rem;
-        }
-
-        .hero {
-          min-height: clamp(29rem, 92vw, 40rem);
-        }
-
-        .portrait,
-        .portrait-fallback {
-          right: -0.5rem;
-          width: 58%;
-          height: 76%;
-        }
-
-        .welcome-card {
-          bottom: 1rem;
-          left: 1rem;
-          width: min(78%, 28rem);
-        }
-
-        .find-heading {
-          font-size: clamp(2.25rem, 8.6vw, 4rem);
-        }
-
-        .design-grid {
+        .work-grid,
+        .services-grid {
           grid-template-columns: 1fr;
         }
 
-        .design-card {
-          min-height: 0;
-        }
-
-        .design-art {
-          min-height: 19rem;
-        }
-
-        .poster-sheet {
-          width: min(58%, 16rem);
-        }
-
-        .brand-card {
-          width: min(60%, 16rem);
-        }
-
-        .social-stack {
-          width: min(58%, 16rem);
-        }
-
-        .about {
-          grid-template-columns: 1fr;
-          gap: 1.5rem;
-        }
-      }
-
-      @media (max-width: 420px) {
-        .page,
-        .section,
-        .site-footer {
-          width: min(100% - 1rem, var(--page-width));
-        }
-
-        .page {
-          padding-right: 1rem;
-          padding-left: 1rem;
-        }
-
-        .site-header {
-          width: min(100% - 1rem, var(--page-width));
-        }
-
-        h1 {
-          font-size: clamp(2.65rem, 12vw, 3.5rem);
-        }
-
-        .hero {
-          min-height: 34rem;
-        }
-
-        .hero::before {
-          background-position: 42% center;
-        }
-
-        .portrait,
-        .portrait-fallback {
-          right: -1.5rem;
-          width: 70%;
-          height: 68%;
-        }
-
-        .welcome-card {
-          width: calc(100% - 2rem);
-          padding: 1rem;
-        }
-
-        .welcome-card p {
-          max-width: 29ch;
-        }
-
-        .callout {
-          top: 5.8rem;
-          width: 9.8rem;
-          font-size: 0.74rem;
-        }
-
-        .birds {
-          top: 1.9rem;
-          gap: 0.25rem;
-        }
-
-        .birds svg {
-          width: 1.6rem;
+        .hero-cta .btn {
+          flex: 1 1 auto;
         }
       }
 
@@ -897,210 +1251,664 @@
           scroll-behavior: auto !important;
           transition-duration: 0.01ms !important;
           animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
         }
       }
     </style>
   </head>
+
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <div class="header-actions">
-        <a class="pill-button for-you" href="#gallery">FOR YOU</a>
-        <button
-          class="pill-button menu-toggle"
-          type="button"
-          aria-label="Open menu"
-          aria-expanded="false"
-          aria-controls="menu"
-        >
-          <span class="menu-icon" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </span>
-        </button>
+    <!-- ===== HEADER ===== -->
+    <header class="site-header" id="top">
+      <div class="container nav-bar">
+        <a class="brand" href="#top" aria-label="Riyaz Zayir Home">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>RIYAZ ZAYIR</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn-primary nav-cta-desktop" href="#contact">Let’s Talk</a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span class="menu-icon" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <div class="callout" aria-label="Designs for every kind of project">
-      all kinds of designs are available, find the one you like
-    </div>
-
-    <div class="birds" aria-hidden="true">
-      <svg viewBox="0 0 64 36"><path d="M1 5c15 1 23 7 31 19C39 14 49 8 63 5 53 13 44 21 34 31c-2 2-4 2-6 0C20 20 12 12 1 5Z"/></svg>
-      <svg viewBox="0 0 64 36"><path d="M1 5c15 1 23 7 31 19C39 14 49 8 63 5 53 13 44 21 34 31c-2 2-4 2-6 0C20 20 12 12 1 5Z"/></svg>
-      <svg viewBox="0 0 64 36"><path d="M1 5c15 1 23 7 31 19C39 14 49 8 63 5 53 13 44 21 34 31c-2 2-4 2-6 0C20 20 12 12 1 5Z"/></svg>
-      <svg viewBox="0 0 64 36"><path d="M1 5c15 1 23 7 31 19C39 14 49 8 63 5 53 13 44 21 34 31c-2 2-4 2-6 0C20 20 12 12 1 5Z"/></svg>
-    </div>
-
-    <div
-      class="menu-backdrop"
-      id="menu"
-      hidden
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="menu-title"
-    >
-      <nav class="menu-panel" aria-label="Main navigation">
-        <p id="menu-title">Riyaz Zayir · Graphic designer</p>
+    <!-- ===== MOBILE MENU ===== -->
+    <div class="menu-backdrop" id="mobile-menu" hidden role="dialog" aria-modal="true" aria-label="Navigation menu">
+      <div class="menu-panel">
+        <div class="menu-panel-head">
+          <span>Navigation</span>
+          <button class="menu-close" type="button" aria-label="Close menu">&times;</button>
+        </div>
         <ul>
-          <li><a href="#main">Home</a></li>
-          <li><a href="#gallery">Designs</a></li>
-          <li><a href="#about">About Riyaz</a></li>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#work">Selected Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-      </nav>
+      </div>
     </div>
 
-    <main id="main" class="page">
-      <section class="intro" aria-labelledby="page-title">
-        <div>
-          <a class="brand" href="#main" aria-label="Riyaz Zayir home">
-            <span class="brand-mark" aria-hidden="true">R</span>
-            <span class="brand-name">RIYAZ ZAYIR</span>
-          </a>
-          <h1 id="page-title">Create your first <span>creative design</span></h1>
-        </div>
-        <div class="intro-copy">
-          <p class="eyebrow">Designer name Riyaz Zayir</p>
-          <p>Hello! My name is Riyaz. I create easy-to-use, creative designs for people with ideas to share.</p>
+    <main id="main">
+      <!-- ===== HERO ===== -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Available for freelance &amp; creative projects</span>
+            </div>
+
+            <h1>
+              Crafting sleek <span class="accent-word">Graphic &amp; UI</span> designs.
+            </h1>
+
+            <p class="hero-lead">
+              Hello! I’m <strong>Riyaz Zayir</strong> — a graphic and user interface designer creating
+              clean websites, thoughtful brand visuals, and easy-to-use digital experiences for people
+              with ideas to share.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#work">
+                <span>Explore My Work</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="metric">
+                <strong>UI / Web</strong>
+                <span>Clean responsive interfaces</span>
+              </div>
+              <div class="metric">
+                <strong>Branding</strong>
+                <span>Logos &amp; visual identity</span>
+              </div>
+              <div class="metric">
+                <strong>Social &amp; Print</strong>
+                <span>Posters &amp; digital creatives</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="portrait-stage">
+            <div class="portrait-grid-bg" aria-hidden="true"></div>
+
+            <!-- Note: Agar aapki photo ka naam alag hai (jaise jpg..png ya photo.png), to neeche src="..." badal lijiye -->
+            <img
+              class="portrait-img"
+              src="jpg..jpg"
+              alt="Portrait of Riyaz Zayir"
+              fetchpriority="high"
+            >
+
+            <div class="portrait-fallback" hidden>
+              <div>
+                <div class="fallback-avatar" aria-hidden="true">RZ</div>
+                <strong>Riyaz Zayir</strong>
+              </div>
+            </div>
+
+            <div class="portrait-fade" aria-hidden="true"></div>
+
+            <div class="portrait-floating-card">
+              <div>
+                <strong>Riyaz Zayir</strong>
+                <span>Graphic &amp; UI Designer</span>
+              </div>
+              <span class="signature-tag">riyaz zayir</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="hero" aria-label="Welcome to Riyaz Zayir's design portfolio">
-        <div class="portrait-fallback" role="img" aria-label="Portrait of Riyaz Zayir" hidden></div>
-        <img
-          class="portrait"
-          src="jpg..png"
-          alt="Portrait of Riyaz Zayir"
-          fetchpriority="high"
-        >
-        <div class="welcome-card">
-          <div class="welcome-byline"><span class="welcome-initial" aria-hidden="true">R</span><span>riyaz</span></div>
-          <h2>Hi, you all are welcome to this page.</h2>
-          <p>I share creative designs you can explore and recreate. Thanks for visiting my page.</p>
-          <a class="learn-more" href="#about">
-            <span>LEARN MORE</span>
-            <svg viewBox="0 0 48 24" fill="none" aria-hidden="true">
-              <path d="M2 12h42M33 2l11 10-11 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
+      <!-- ===== SELECTED WORK / PORTFOLIO ===== -->
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="kicker">Selected Portfolio</p>
+              <h2 class="section-title" id="work-title">Made to make you look twice.</h2>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter designs by category">
+              <button class="filter-btn active" type="button" data-filter="all">All</button>
+              <button class="filter-btn" type="button" data-filter="ui">UI Design</button>
+              <button class="filter-btn" type="button" data-filter="branding">Branding</button>
+              <button class="filter-btn" type="button" data-filter="posters">Posters</button>
+              <button class="filter-btn" type="button" data-filter="social">Social</button>
+            </div>
+          </div>
+
+          <div class="work-grid">
+            <!-- Card 1: Mobile UI -->
+            <article
+              class="work-card reveal"
+              tabindex="0"
+              data-category="ui"
+              data-title="FinFlow Mobile App UI"
+              data-tag="UI Design"
+              data-tools="Mobile UI, Dark Mode, Visual Hierarchy, Typography"
+              data-desc="A clean mobile finance dashboard concept focused on quick readability, bold balance cards, and clutter-free analytics charts."
+            >
+              <div class="work-visual vis-app-ui" aria-hidden="true">
+                <div class="phone-mock">
+                  <div class="phone-notch"></div>
+                  <div class="phone-card">
+                    <span>Total Balance</span>
+                    <strong>₹ 48,250</strong>
+                  </div>
+                  <div class="phone-bars">
+                    <i style="height: 45%"></i>
+                    <i style="height: 70%"></i>
+                    <i style="height: 55%"></i>
+                    <i style="height: 92%"></i>
+                    <i style="height: 62%"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="work-body">
+                <div class="work-meta">
+                  <span>UI Design</span>
+                  <span>View &rarr;</span>
+                </div>
+                <h3>FinFlow Mobile App UI</h3>
+                <p>Modern dark-mode dashboard layout with clear card hierarchy and clean micro-charts.</p>
+              </div>
+            </article>
+
+            <!-- Card 2: Web Landing Page UI -->
+            <article
+              class="work-card reveal"
+              tabindex="0"
+              data-category="ui"
+              data-title="Creative Studio Web Interface"
+              data-tag="UI Design"
+              data-tools="HTML & CSS, Responsive Grid, Web Layout, Glassmorphism"
+              data-desc="A sleek responsive landing page interface built for creators and studios, combining structured grids with refined contrast."
+            >
+              <div class="work-visual vis-web-ui" aria-hidden="true">
+                <div class="browser-mock">
+                  <div class="browser-top"><i></i><i></i><i></i></div>
+                  <div class="browser-body">
+                    <div class="browser-hero-line"></div>
+                    <div class="browser-sub-line"></div>
+                    <div class="browser-cards">
+                      <div></div><div></div><div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="work-body">
+                <div class="work-meta">
+                  <span>UI Design</span>
+                  <span>View &rarr;</span>
+                </div>
+                <h3>Creative Studio Web UI</h3>
+                <p>Minimal landing page interface designed for strong first impressions on mobile and desktop.</p>
+              </div>
+            </article>
+
+            <!-- Card 3: Posters & Campaigns -->
+            <article
+              class="work-card reveal"
+              tabindex="0"
+              data-category="posters"
+              data-title="Make Some Noise — Poster Series"
+              data-tag="Posters & Campaigns"
+              data-tools="Canva, Editorial Typography, Print Layout, Color Theory"
+              data-desc="Bold typographic poster layout balancing expressive display text with warm editorial colour tones."
+            >
+              <div class="work-visual vis-poster" aria-hidden="true">
+                <div class="poster-sheet">
+                  <strong>Make<br>some<br>noise.</strong>
+                  <span>Ideas in full colour</span>
+                </div>
+              </div>
+              <div class="work-body">
+                <div class="work-meta">
+                  <span>Posters</span>
+                  <span>View &rarr;</span>
+                </div>
+                <h3>Posters &amp; Campaigns</h3>
+                <p>High-contrast typographic posters crafted to grab attention at a glance.</p>
+              </div>
+            </article>
+
+            <!-- Card 4: Brand Identity -->
+            <article
+              class="work-card reveal"
+              tabindex="0"
+              data-category="branding"
+              data-title="Origin — Minimal Brand Identity"
+              data-tag="Brand Identity"
+              data-tools="Logo Mark, Brand Palette, Serif Pairing, Packaging"
+              data-desc="A timeless circular monogram and calm organic colour palette designed for a modern lifestyle label."
+            >
+              <div class="work-visual vis-branding" aria-hidden="true">
+                <div class="brand-emblem">
+                  <b>O</b>
+                  <span>ORIGIN · EST. 2024</span>
+                </div>
+              </div>
+              <div class="work-body">
+                <div class="work-meta">
+                  <span>Branding</span>
+                  <span>View &rarr;</span>
+                </div>
+                <h3>Brand Identity</h3>
+                <p>Memorable marks, balanced colour systems, and cohesive brand visuals.</p>
+              </div>
+            </article>
+
+            <!-- Card 5: Social & Digital -->
+            <article
+              class="work-card reveal"
+              tabindex="0"
+              data-category="social"
+              data-title="Studio Notes — Social Kit"
+              data-tag="Social & Digital"
+              data-tools="Instagram Carousels, Canva, Visual Storytelling, Grid Layouts"
+              data-desc="Modular social media carousel templates engineered for clean storytelling and consistent feed aesthetics."
+            >
+              <div class="work-visual vis-social" aria-hidden="true">
+                <div class="social-card-art">
+                  <span>STUDIO NOTES — 01</span>
+                  <strong>Good things grow.</strong>
+                  <span>MAKE SPACE FOR IDEAS</span>
+                </div>
+              </div>
+              <div class="work-body">
+                <div class="work-meta">
+                  <span>Social</span>
+                  <span>View &rarr;</span>
+                </div>
+                <h3>Social &amp; Digital Creatives</h3>
+                <p>Scroll-stopping posts, carousels, and clean digital templates ready to share.</p>
+              </div>
+            </article>
+
+            <!-- Card 6: UI Component System -->
+            <article
+              class="work-card reveal"
+              tabindex="0"
+              data-category="ui"
+              data-title="Sleek UI Component Kit"
+              data-tag="UI System"
+              data-tools="Design Systems, Color Tokens, Buttons & Controls, Accessibility"
+              data-desc="Reusable UI tokens—colour palettes, accessible buttons, toggles, and typography scales—for consistent web and app products."
+            >
+              <div class="work-visual vis-system" aria-hidden="true">
+                <div class="ui-kit-board">
+                  <div class="swatch-row">
+                    <span style="background:#e06d4f"></span>
+                    <span style="background:#f2a07b"></span>
+                    <span style="background:#233855"></span>
+                    <span style="background:#f5f3ef"></span>
+                  </div>
+                  <div class="ui-controls-row">
+                    <span class="mini-pill">Primary CTA</span>
+                    <span class="mini-toggle"><i></i></span>
+                  </div>
+                </div>
+              </div>
+              <div class="work-body">
+                <div class="work-meta">
+                  <span>UI System</span>
+                  <span>View &rarr;</span>
+                </div>
+                <h3>UI Component Kit</h3>
+                <p>Consistent buttons, colour tokens, and sleek interactive elements for modern apps.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
-      <p class="signature" aria-label="Signature: Riyaz Zayir">riyaz zayir</p>
+
+      <!-- ===== SERVICES ===== -->
+      <section class="section" id="services" aria-labelledby="services-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="kicker">What I Do</p>
+              <h2 class="section-title" id="services-title">Design that looks sharp &amp; works smoothly.</h2>
+            </div>
+          </div>
+
+          <div class="services-grid">
+            <div class="service-card reveal">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <path d="M3 9h18M9 21V9"/>
+                </svg>
+              </div>
+              <h3>User Interface (UI)</h3>
+              <p>Modern website layouts, landing pages, and mobile app screens with clean spacing and usability.</p>
+            </div>
+
+            <div class="service-card reveal">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="8"/>
+                  <path d="M12 8v8M8 12h8"/>
+                </svg>
+              </div>
+              <h3>Brand Identity</h3>
+              <p>Logos, typography pairings, and visual palettes that give your brand a distinct look.</p>
+            </div>
+
+            <div class="service-card reveal">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="3"/>
+                  <path d="M8 10h8M8 14h5"/>
+                </svg>
+              </div>
+              <h3>Social Media Kits</h3>
+              <p>Cohesive Instagram posts, carousels, thumbnails, and banners designed for engagement.</p>
+            </div>
+
+            <div class="service-card reveal">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 20h16M6 16l6-12 6 12M8.5 11h7"/>
+                </svg>
+              </div>
+              <h3>Posters &amp; Flyers</h3>
+              <p>Bold editorial posters, event flyers, and promotional graphics built for clarity.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ABOUT & SKILLS ===== -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <div class="about-card reveal">
+            <div>
+              <p class="kicker">About Me</p>
+              <h2 class="section-title" id="about-title">Hello, I’m Riyaz.</h2>
+              <p class="about-copy">
+                I’m a graphic and UI designer who enjoys turning ideas into clear, thoughtful visuals
+                and modern digital interfaces. From a first spark to the final pixel, I want every
+                design to feel useful, memorable, and made with care.
+              </p>
+              <blockquote class="quote-box">
+                “Good design makes a little room for wonder.”
+              </blockquote>
+            </div>
+
+            <div class="skills-block">
+              <h3>Skills &amp; Tools</h3>
+              <div class="skill-pills">
+                <span>UI / Web Design</span>
+                <span>Graphic Design</span>
+                <span>Canva</span>
+                <span>HTML &amp; CSS</span>
+                <span>Brand Identity</span>
+                <span>Typography</span>
+                <span>Responsive Layouts</span>
+                <span>Social Creatives</span>
+              </div>
+
+              <h3>My Process</h3>
+              <ul class="process-list">
+                <li><b>01</b> <span><strong>Discover:</strong> Understand your idea, audience, and goal.</span></li>
+                <li><b>02</b> <span><strong>Design:</strong> Build clean layouts, colours, and visual hierarchy.</span></li>
+                <li><b>03</b> <span><strong>Refine:</strong> Polish details so it looks great on every screen.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CONTACT ===== -->
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="contact-card reveal">
+            <p class="kicker">Let’s Work Together</p>
+            <h2 class="section-title" id="contact-title">Have a design idea in mind?</h2>
+            <p>
+              Whether you need a sleek portfolio UI, social media creatives, or a fresh brand look,
+              feel free to reach out and say hello.
+            </p>
+
+            <div class="contact-actions">
+              <!-- Apna asli email neeche dono jagah update kar dijiye -->
+              <a class="btn btn-primary" href="mailto:hello@riyazzayir.com">Send an Email</a>
+              <button class="btn btn-ghost" type="button" id="copy-email-btn" data-email="hello@riyazzayir.com">
+                Copy Email Address
+              </button>
+            </div>
+
+            <div class="social-row" aria-label="Social links">
+              <!-- Apne social profile URLs yahan '#' ki jagah daal dijiye -->
+              <a class="social-link" href="#" target="_blank" rel="noopener">Instagram</a>
+              <a class="social-link" href="#" target="_blank" rel="noopener">Behance</a>
+              <a class="social-link" href="#" target="_blank" rel="noopener">GitHub</a>
+              <a class="social-link" href="#" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <h2 class="find-heading">FIND MY CREATIVE DESIGN</h2>
-
-    <section class="section" id="gallery" aria-labelledby="gallery-title">
-      <p class="section-kicker">A few things I love making</p>
-      <h2 class="section-title" id="gallery-title">Made to make you look twice.</h2>
-      <div class="design-grid">
-        <article class="design-card">
-          <div class="design-art poster" aria-hidden="true">
-            <div class="poster-sheet">
-              <strong>Make<br>some<br>noise.</strong>
-              <span>Ideas in full colour</span>
-            </div>
-          </div>
-          <div class="card-label">Posters &amp; campaigns</div>
-        </article>
-        <article class="design-card">
-          <div class="design-art branding" aria-hidden="true">
-            <div class="brand-card"><b>O</b><span>ORIGIN · EST. 2024</span></div>
-          </div>
-          <div class="card-label">Brand identity</div>
-        </article>
-        <article class="design-card">
-          <div class="design-art social" aria-hidden="true">
-            <div class="social-stack">
-              <span>STUDIO NOTES — 01</span>
-              <strong>Good things grow.</strong>
-              <span>MAKE SPACE FOR IDEAS</span>
-            </div>
-          </div>
-          <div class="card-label">Social &amp; digital</div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="about">
-        <div>
-          <p class="section-kicker">A little about me</p>
-          <h2 class="section-title" id="about-title">Hello, I’m Riyaz.</h2>
-          <p class="about-copy">I’m a graphic designer who enjoys turning ideas into clear, thoughtful visuals. From a first spark to the final details, I want every design to feel useful, memorable, and made with care.</p>
-        </div>
-        <blockquote class="about-note">“Good design makes a little room for wonder.”</blockquote>
-      </div>
-    </section>
-
+    <!-- ===== FOOTER ===== -->
     <footer class="site-footer">
-      <p>Made with care by Riyaz Zayir · Graphic designer</p>
+      <div class="container footer-inner">
+        <p style="margin: 0;">&copy; 2026 Riyaz Zayir · Graphic &amp; UI Designer</p>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
     </footer>
 
+    <!-- ===== PROJECT PREVIEW MODAL ===== -->
+    <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <p class="kicker" id="modal-tag" style="margin-bottom: 0.2rem;"></p>
+            <h3 id="modal-title"></h3>
+          </div>
+          <button class="menu-close" type="button" id="modal-close" aria-label="Close project details">&times;</button>
+        </div>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-tags" id="modal-tags"></div>
+        <a class="btn btn-primary" href="#contact" id="modal-inquire">Request Similar Design</a>
+      </div>
+    </div>
+
     <script>
-      const menuToggle = document.querySelector(".menu-toggle");
-      const menu = document.querySelector("#menu");
-      const menuLinks = menu.querySelectorAll("a");
-      const portrait = document.querySelector(".portrait");
+      // 1. Header scroll state
+      const header = document.querySelector(".site-header");
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 16);
+      }, { passive: true });
+
+      // 2. Portrait image fallback
+      const portraitImg = document.querySelector(".portrait-img");
       const portraitFallback = document.querySelector(".portrait-fallback");
 
       function showPortraitFallback() {
-        portrait.hidden = true;
+        portraitImg.hidden = true;
         portraitFallback.hidden = false;
       }
 
-      if (portrait.complete && portrait.naturalWidth === 0) {
+      if (portraitImg.complete && portraitImg.naturalWidth === 0) {
         showPortraitFallback();
       } else {
-        portrait.addEventListener("error", showPortraitFallback, { once: true });
+        portraitImg.addEventListener("error", showPortraitFallback, { once: true });
       }
 
-      function closeMenu({ returnFocus = true } = {}) {
-        menu.hidden = true;
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open menu");
-        document.body.classList.remove("menu-open");
-        if (returnFocus) menuToggle.focus();
+      // 3. Mobile menu controls
+      const menuToggle = document.querySelector(".menu-toggle");
+      const mobileMenu = document.querySelector("#mobile-menu");
+      const menuCloseBtn = mobileMenu.querySelector(".menu-close");
+      const mobileLinks = mobileMenu.querySelectorAll("a");
+
+      function setMenuOpen(open) {
+        mobileMenu.hidden = !open;
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        document.body.classList.toggle("no-scroll", open);
+        if (open) {
+          menuCloseBtn.focus();
+        } else {
+          menuToggle.focus();
+        }
       }
 
       menuToggle.addEventListener("click", () => {
-        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-        if (isOpen) {
-          closeMenu();
-          return;
+        setMenuOpen(mobileMenu.hidden);
+      });
+
+      menuCloseBtn.addEventListener("click", () => setMenuOpen(false));
+      mobileMenu.addEventListener("click", (e) => {
+        if (e.target === mobileMenu) setMenuOpen(false);
+      });
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.hidden = true;
+          menuToggle.setAttribute("aria-expanded", "false");
+          document.body.classList.remove("no-scroll");
+        });
+      });
+
+      // 4. Interactive Portfolio Category Filters
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const workCards = document.querySelectorAll(".work-card");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const selected = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          workCards.forEach((card) => {
+            const match = selected === "all" || card.dataset.category === selected;
+            card.hidden = !match;
+          });
+        });
+      });
+
+      // 5. Project Detail Modal
+      const modal = document.querySelector("#project-modal");
+      const modalTitle = document.querySelector("#modal-title");
+      const modalTag = document.querySelector("#modal-tag");
+      const modalDesc = document.querySelector("#modal-desc");
+      const modalTags = document.querySelector("#modal-tags");
+      const modalClose = document.querySelector("#modal-close");
+      const modalInquire = document.querySelector("#modal-inquire");
+      let lastFocusedCard = null;
+
+      function openModal(card) {
+        lastFocusedCard = card;
+        modalTag.textContent = card.dataset.tag;
+        modalTitle.textContent = card.dataset.title;
+        modalDesc.textContent = card.dataset.desc;
+        modalTags.innerHTML = "";
+        card.dataset.tools.split(",").forEach((tool) => {
+          const span = document.createElement("span");
+          span.textContent = tool.trim();
+          modalTags.appendChild(span);
+        });
+        modal.hidden = false;
+        document.body.classList.add("no-scroll");
+        modalClose.focus();
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        document.body.classList.remove("no-scroll");
+        if (lastFocusedCard) lastFocusedCard.focus();
+      }
+
+      workCards.forEach((card) => {
+        card.addEventListener("click", () => openModal(card));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(card);
+          }
+        });
+      });
+
+      modalClose.addEventListener("click", closeModal);
+      modalInquire.addEventListener("click", () => {
+        modal.hidden = true;
+        document.body.classList.remove("no-scroll");
+      });
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      // Global Escape handler
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (!modal.hidden) closeModal();
+        else if (!mobileMenu.hidden) setMenuOpen(false);
+      });
+
+      // 6. Copy Email Button
+      const copyBtn = document.querySelector("#copy-email-btn");
+      copyBtn.addEventListener("click", async () => {
+        const email = copyBtn.dataset.email;
+        try {
+          await navigator.clipboard.writeText(email);
+          copyBtn.textContent = "Email Copied!";
+        } catch {
+          copyBtn.textContent = email;
         }
-        menu.hidden = false;
-        menuToggle.setAttribute("aria-expanded", "true");
-        menuToggle.setAttribute("aria-label", "Close menu");
-        document.body.classList.add("menu-open");
-        menuLinks[0].focus();
+        setTimeout(() => {
+          copyBtn.textContent = "Copy Email Address";
+        }, 2200);
       });
 
-      menuLinks.forEach((link) => {
-        link.addEventListener("click", () => closeMenu({ returnFocus: false }));
-      });
-
-      menu.addEventListener("click", (event) => {
-        if (event.target === menu) closeMenu();
-      });
-
-      menu.addEventListener("keydown", (event) => {
-        if (event.key !== "Tab") return;
-        const firstLink = menuLinks[0];
-        const lastLink = menuLinks[menuLinks.length - 1];
-        if (event.shiftKey && document.activeElement === firstLink) {
-          event.preventDefault();
-          lastLink.focus();
-        } else if (!event.shiftKey && document.activeElement === lastLink) {
-          event.preventDefault();
-          firstLink.focus();
-        }
-      });
-
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !menu.hidden) closeMenu();
-      });
+      // 7. Smooth Scroll Reveal
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("in-view"));
+      }
     </script>
   </body>
 </html>
